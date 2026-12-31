@@ -7,7 +7,7 @@ const tau=2*Math.PI, paper='#f6f4ee', ink='#202130'
 const palette=['#5455e8','#ff704a','#ffca3b','#30b69c','#ff90bb','#83c8ff','#b18bf8','#9dc849']
 let slices=[{width:1,color:'#dad9d4'}], origin=.09, colorIndex=0
 let gesture,drop,pick,busy,hover,notice,request,last=0
-let scale=1, resume=false
+let scale=1, resume=false, lastLift=-1
 const saved=[]
 function remember(state){
   saved.push(state)
@@ -42,6 +42,8 @@ function draw(now){
   request=0
   const dt=Math.min(60,now-last);last=now
   const focus=drop||busy
+  if(focus&&lastLift!==focus.index)scale=1
+  lastLift=focus?.index??-1
   const goal=focus?1.075:1
   scale+=(goal-scale)*(1-Math.exp(-dt/65))
   const n=canvas.width,R=n*.424
@@ -166,8 +168,11 @@ async function insert(files,area){
         color=palette[fraction<.5?0:1]
         colorIndex=fraction<.5?1:0
       }else{
+        const used=new Set(slices.map(part=>part.color))
+        const adjacent=slices[(index+(fraction<.5?-1:1)+slices.length)%slices.length]
+        const fresh=palette.some(c=>!used.has(c))
         do{color=palette[colorIndex++%palette.length]}
-        while(color===s.color||color===slices[(index+(fraction<.5?-1:1)+slices.length)%slices.length].color)
+        while(fresh?used.has(color):color===s.color||color===adjacent.color)
       }
       const part={width:s.width/2,track,color}
       const rest={...s,width:s.width/2}
