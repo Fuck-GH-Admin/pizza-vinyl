@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ee">
+<meta name="referrer" content="no-referrer">
+<title>拼盘 · Pizza Vinyl</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%235970ee'/%3E%3Cpath d='M16 16V1A15 15 0 0 1 16 31Z' fill='%23ff7857'/%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;background:#f6f4ee;display:grid;place-items:center;overflow:hidden;overscroll-behavior:none}
+canvas{display:block;width:min(98vw,94vh,880px);width:min(98vw,94dvh,880px);aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+canvas:focus-visible{outline:2px solid #596ce1;outline-offset:-4px;border-radius:50%}
+output{position:fixed;bottom:4vh;max-width:92vw;color:#262832;font:14px/1.5 system-ui;text-align:center;pointer-events:none}
+</style>
+<canvas width="800" height="800" tabindex="0" aria-label="拼盘。点击扇区选择音视频，拖外沿移动，拖分界线调整比例。点击圆心或空格键播放暂停，退格键撤销。" role="application"></canvas>
+<input hidden type="file" multiple accept="audio/*,video/*,.flac,.mkv,.webm,.mov,.m4a,.ogg,.opus,.avi,.aac,.wma,.aif,.aiff,.m4v">
+<output role="status" aria-live="polite"></output>
+<script type="module" src="./app.js"></script>
+</html>
